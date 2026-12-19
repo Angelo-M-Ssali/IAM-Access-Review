@@ -1,0 +1,14 @@
+{
+  "inactive_days": 35,
+  "brute_force": {"failures": 10, "window_minutes": 15, "success_within_minutes": 30},
+  "password_spray": {"accounts": 10, "window_minutes": 30},
+  "admin_roles": ["System Admin"],
+  "conflicting_roles": [["Transaction Entry", "Transaction Approver"]],
+  "roles_by_job": {
+    "Depot Operator": ["Viewer", "Transaction Entry"],
+    "Accountant": ["Viewer", "Transaction Approver", "Report Builder"],
+    "Inventory Specialist": ["Viewer", "Inventory Manager"],
+    "Shift Supervisor": ["Viewer", "Transaction Entry", "Transaction Approver"],
+    "Systems Administrator": ["Viewer", "System Admin"]
+  }
+}

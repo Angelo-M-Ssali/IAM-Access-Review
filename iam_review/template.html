@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IAM access review</title>
+<meta name="claude:search" content="An access review dashboard for fictional sample accounts. A reviewer filters security findings, reads the evidence and NIST control for each, records a decision with a note, and copies the results as CSV. Green, pink and white layout with a findings list beside a detail panel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#effaf4);--soft:light-dark(#4c5852,#a9c2b5);--line:light-dark(#cfd8d3,#23473a);--green:#00a86b;--pink:light-dark(#ffd6e0,#4a1a2a);--pick:light-dark(#dff6eb,#0c3324);--field:light-dark(#fff,#092219);--link:light-dark(#006b45,#5fe0ac);--bad:light-dark(#b00035,#ff9ab4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--field);border:1.5px solid var(--line);border-radius:6px;min-height:44px;padding:8px 12px}
+[hidden]{display:none!important}button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--green);color:#04140d}header .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-block:30px;align-items:end}
+header p{margin-top:10px;max-width:60ch}.figs{display:flex;gap:28px;justify-content:flex-end}.figs b{display:block;font-size:46px;line-height:1;font-weight:800}
+.prog{background:var(--pink)}.prog .in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
+.bar{flex:1 1 160px;height:12px;border:1.5px solid var(--ink);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink)}
+@media(max-width:700px){header .in{grid-template-columns:minmax(0,1fr)}.figs{justify-content:flex-start}}
+</style>
+<header><div class="in"><div><h1>IAM access review</h1><p id="sum"></p><p>Sample data: every person, account and address is fictional.</p></div><div class="figs" id="figs"></div></div></header>
+<section class="prog"><div class="in"><strong id="done" aria-live="polite"></strong><div class="bar"><i id="fill"></i></div><button id="next">Next open finding</button><button id="copy">Copy results as CSV</button><button id="save" hidden>Download CSV</button></div></section>
+<style>
+.filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;padding-block:18px}.filters label{font-size:14px;font-weight:600}.filters input,.filters select{width:100%;display:block;font-weight:400;font-size:16px}
+main.in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding-bottom:40px;align-items:start}
+#list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);max-height:72vh;overflow:auto}
+#list button{width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;font-weight:400;background:none;padding:10px 8px}
+#list button[aria-current=true]{background:var(--pick)}#list b{display:block}#list small,.soft{color:var(--soft);font-size:14px}#list .acct{overflow-wrap:anywhere}
+.sev{font-weight:800;font-size:14px}.Critical{color:var(--bad)}.Medium{color:var(--soft)}.tick{font-size:14px;font-weight:600;color:var(--link)}
+#detail{border:1.5px solid var(--ink);border-radius:8px;padding:22px;position:sticky;top:12px;scroll-margin-top:12px}
+#detail h2{font-size:28px;line-height:1.1;margin-block:4px 14px;overflow-wrap:anywhere}#detail h3{font-size:16px;margin-top:18px}
+dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 10px;margin-top:14px}dt{color:var(--soft)}dd{overflow-wrap:anywhere}
+.rec{background:var(--pink);padding:10px 12px;border-radius:6px;margin-top:16px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px}.choices button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#04140d}
+textarea{width:100%;min-height:74px;display:block}.msg{min-height:1.5em;color:var(--bad);font-size:14px}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.log{max-height:230px;overflow:auto;font-size:14px}
+table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:4px 8px 4px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+footer{border-top:1.5px solid var(--ink);padding-block:18px 36px}#raw{margin-top:10px;font-size:13px}
+@media(max-width:860px){main.in{grid-template-columns:minmax(0,1fr)}#list{max-height:46vh}#detail{position:static;padding:16px}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}
+</style>
+<div class="in filters">
+<label>Search<input id="q" type="search" placeholder="Name or account"></label>
+<label>Severity<select id="sev"><option value="">All</option><option>Critical</option><option>High</option><option>Medium</option></select></label>
+<label>Check<select id="chk"><option value="">All</option></select></label>
+<label>Environment<select id="env"><option value="">All</option><option>Production</option><option>Training</option><option>Test</option></select></label>
+<label>Status<select id="st"><option value="">All</option><option>Open</option><option>Decided</option></select></label></div>
+<main class="in"><div><p class="soft" id="count"></p><ul id="list"></ul></div><article id="detail" tabindex="-1"></article></main>
+<footer class="in"><p class="soft">This tool recommends and a person decides. It never changes an account. Decisions stay in this browser until you clear them, so export them when you finish.</p><button id="reset">Clear all decisions</button><textarea id="raw" hidden readonly aria-label="Results as CSV"></textarea></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='iam-review-'+D.as_of,CHOICES=['Disable account','Remove access','Escalate','Accept exception'];
+let dec={},cur=D.findings[0]?.id,sure=false;
+try{dec=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(dec))}catch{}};
+// An exception only counts once there is a written reason.
+const decided=f=>{const d=dec[f.id];return !!(d&&d.choice&&(d.choice!=='Accept exception'||d.note.trim()))};
+const num=s=>D.findings.filter(f=>f.severity===s).length;
+$('sum').textContent=`${D.accounts} accounts and ${D.sign_ins.toLocaleString('en-US')} sign-ins checked against NIST SP 800-53 controls as of ${D.as_of}.`;
+$('figs').innerHTML=[[D.findings.length,'findings'],[num('Critical'),'critical'],[num('High'),'high']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('');
+$('chk').insertAdjacentHTML('beforeend',Object.entries(D.checks).map(([k,c])=>`<option value="${k}">${esc(c.name)}</option>`).join(''));
+const shown=()=>{const q=$('q').value.trim().toLowerCase();return D.findings.filter(f=>(!q||(f.name+' '+f.account).toLowerCase().includes(q))&&(!$('sev').value||f.severity===$('sev').value)&&(!$('chk').value||f.check===$('chk').value)&&(!$('env').value||f.environment===$('env').value)&&(!$('st').value||decided(f)===($('st').value==='Decided')))};
+function progress(){const n=D.findings.filter(decided).length;$('done').textContent=`${n} of ${D.findings.length} decided`;$('fill').style.width=100*n/(D.findings.length||1)+'%'}
+function list(){const r=shown();$('count').textContent=r.length?`Showing ${r.length} of ${D.findings.length}`:'No findings match. Change a filter to see more.';
+$('list').innerHTML=r.map(f=>`<li><button data-id="${f.id}" aria-current="${f.id===cur}"><span class="sev ${f.severity}">${f.severity}</span><span><b>${esc(D.checks[f.check].name)}</b><small class="acct">${esc(f.account)} · ${esc(f.environment)}</small></span><span class="tick">${decided(f)?'Decided':''}</span></button></li>`).join('');progress()}
+function detail(){const f=D.findings.find(x=>x.id===cur);if(!f){$('detail').innerHTML='<h2>No findings yet</h2><p>Write a check in rules.py, then run the review again.</p>';return}const c=D.checks[f.check],d=dec[cur]||{choice:'',note:''};
+$('detail').innerHTML=`<span class="sev ${f.severity}">${f.severity}</span> <span class="soft">${f.id}</span><h2>${esc(c.name)}</h2><p>${esc(f.evidence)}</p>
+<dl><dt>Account</dt><dd>${esc(f.account)}</dd><dt>Person</dt><dd>${esc(f.name)}${f.job?', '+esc(f.job):''}</dd><dt>Environment</dt><dd>${esc(f.environment)}</dd>${f.roles.length?`<dt>Roles</dt><dd>${esc(f.roles.join(', '))}</dd>`:''}<dt>NIST control</dt><dd>${esc(c.control)}</dd></dl>
+<p class="rec"><strong>Recommended: ${esc(f.action)}.</strong> ${esc(c.why)}</p>
+${f.events.length?`<details><summary>Sign-in evidence (${f.events.length} events)</summary><div class="log"><table><thead><tr><th>Time</th><th>Account</th><th>Source</th><th>Result</th></tr></thead><tbody>${f.events.map(e=>`<tr>${e.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`:''}
+<h3>Your decision</h3><div class="choices">${CHOICES.map(x=>`<button data-choice="${x}" aria-pressed="${d.choice===x}">${x}</button>`).join('')}</div>
+<label for="note">Note</label><textarea id="note" placeholder="Who approved it, ticket number, or reason">${esc(d.note)}</textarea><p class="msg" id="msg" role="status"></p>`;warn()}
+function warn(){const d=dec[cur];$('msg').textContent=d&&d.choice==='Accept exception'&&!d.note.trim()?'An exception needs a written reason before it counts.':''}
+function open(id,move){cur=id;list();detail();if(move&&innerWidth<=860){$('detail').scrollIntoView();$('detail').focus({preventScroll:true})}}
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.id,true)};
+$('detail').onclick=e=>{const b=e.target.closest('[data-choice]');if(!b)return;const d=dec[cur]||={choice:'',note:''};d.choice=d.choice===b.dataset.choice?'':b.dataset.choice;store();
+$('detail').querySelectorAll('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.choice===d.choice));warn();list()};
+$('detail').oninput=e=>{if(e.target.id!=='note')return;(dec[cur]||={choice:'',note:''}).note=e.target.value;store();warn();list()};
+for(const i of['q','sev','chk','env','st'])$(i).addEventListener('input',list);
+$('next').onclick=()=>{if(!D.findings.length)return;const all=D.findings,i=all.findIndex(f=>f.id===cur),f=[...all.slice(i+1),...all.slice(0,i+1)].find(x=>!decided(x));if(!f)return $('done').textContent='All findings decided';for(const i of['q','sev','chk','env','st'])$(i).value='';open(f.id,true);$('list').querySelector('[aria-current=true]').scrollIntoView({block:'nearest'})};
+// A leading = + - @ could run as a formula in a spreadsheet, so it is neutralized.
+const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+const csv=()=>[['id','severity','check','control','account','environment','evidence','recommended','decision','note'],...D.findings.map(f=>[f.id,f.severity,D.checks[f.check].name,D.checks[f.check].control,f.account,f.environment,f.evidence,f.action,decided(f)?dec[f.id].choice:'Open',dec[f.id]?.note||''])].map(r=>r.map(cell).join(',')).join('\r\n');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(csv());$('copy').textContent='Copied'}catch{$('raw').hidden=false;$('raw').value=csv();$('raw').focus();$('raw').select();$('copy').textContent='Select and copy below'}setTimeout(()=>$('copy').textContent='Copy results as CSV',2500)};
+if(self===top){$('save').hidden=false;$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='access-review-'+D.as_of+'.csv';a.click();URL.revokeObjectURL(a.href)}}
+$('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='Press again to clear everything';setTimeout(()=>{sure=false;$('reset').textContent='Clear all decisions'},4000);return}dec={};store();sure=false;$('reset').textContent='Clear all decisions';list();detail()};
+list();detail();
+}
+</script></body></html>
