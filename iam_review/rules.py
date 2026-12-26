@@ -73,8 +73,18 @@ def check_extra_roles(accounts, people, policy):
 
     High if the extra role is in policy["admin_roles"], otherwise Medium. Action: Remove access.
     """
+
     out = []
-    # Your code goes here.
+    for a in accounts:
+        if not a["enabled"]:
+            continue
+        job = people[a["person_id"]]["job"]
+        allowed = policy["roles_by_job"][job]
+        for role in a["roles"]:
+            if role not in allowed:
+                severity = "High" if role in policy["admin_roles"] else "Medium"
+                evidence = f"{role} is not approved for a {job}."
+                out.append(finding("extra_role", severity, a, "Remove access", evidence))
     return out
 
 
