@@ -94,7 +94,13 @@ def check_duties(accounts, policy):
     High. Action: Remove access.
     """
     out = []
-    # Your code goes here.
+    for a in accounts:
+        if not a["enabled"]:
+            continue
+        for enter, approve in policy["conflicting_roles"]:
+            if enter in a["roles"] and approve in a["roles"]:
+                evidence = f"Holds both {enter} and {approve}."
+                out.append(finding("duties", "High", a, "Remove access", evidence))
     return out
 
 

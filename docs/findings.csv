@@ -9,28 +9,32 @@ F-007,High,Role beyond the job,AC-6,bruno.blake,Production,Remove access,System 
 F-008,High,Role beyond the job,AC-6,dana.xiong,Production,Remove access,System Admin is not approved for a Accountant.
 F-009,High,Role beyond the job,AC-6,grace.mercer,Production,Remove access,System Admin is not approved for a Depot Operator.
 F-010,High,Role beyond the job,AC-6,nina.dunn,Production,Remove access,System Admin is not approved for a Inventory Specialist.
-F-011,Medium,Inactive account,AC-2(3),alma.underwood.tst,Test,Disable account,"Last used 2026-07-30, 141 days ago."
-F-012,Medium,Inactive account,AC-2(3),ava.abbott.trn,Training,Disable account,"Last used 2026-09-03, 106 days ago."
-F-013,Medium,Inactive account,AC-2(3),ben.hale.trn,Training,Disable account,"Last used 2026-08-27, 113 days ago."
-F-014,Medium,Inactive account,AC-2(3),carla.ortega.trn,Training,Disable account,"Last used 2026-08-20, 120 days ago."
-F-015,Medium,Inactive account,AC-2(3),cyrus.quigley.trn,Training,Disable account,"Last used 2026-08-13, 127 days ago."
-F-016,Medium,Inactive account,AC-2(3),esme.shaw,Production,Disable account,"Last used 2026-09-10, 99 days ago."
-F-017,Medium,Inactive account,AC-2(3),fiona.hale,Production,Disable account,"Last used 2026-10-15, 64 days ago."
-F-018,Medium,Inactive account,AC-2(3),gavin.ortega,Production,Disable account,"Last used 2026-10-08, 71 days ago."
-F-019,Medium,Inactive account,AC-2(3),henry.joyce.tst,Test,Disable account,"Never used. Created 2026-04-08, 254 days ago."
-F-020,Medium,Inactive account,AC-2(3),liam.rhodes,Production,Disable account,"Last used 2026-11-12, 36 days ago."
-F-021,Medium,Inactive account,AC-2(3),maya.york,Production,Disable account,"Last used 2026-11-05, 43 days ago."
-F-022,Medium,Inactive account,AC-2(3),noah.boyd,Production,Disable account,"Last used 2026-10-29, 50 days ago."
-F-023,Medium,Inactive account,AC-2(3),olga.ingram,Production,Disable account,"Last used 2026-10-22, 57 days ago."
-F-024,Medium,Inactive account,AC-2(3),reed.york,Production,Disable account,"Last used 2026-10-01, 78 days ago."
-F-025,Medium,Inactive account,AC-2(3),sofia.boyd,Production,Disable account,"Last used 2026-09-24, 85 days ago."
-F-026,Medium,Inactive account,AC-2(3),theo.ingram,Production,Disable account,"Last used 2026-09-17, 92 days ago."
-F-027,Medium,Inactive account,AC-2(3),zane.nolan.trn,Training,Disable account,"Last used 2026-08-06, 134 days ago."
-F-028,Medium,Role beyond the job,AC-6,eli.abbott,Production,Remove access,Inventory Manager is not approved for a Accountant.
-F-029,Medium,Role beyond the job,AC-6,felix.frost.tst,Test,Remove access,Report Builder is not approved for a Depot Operator.
-F-030,Medium,Role beyond the job,AC-6,hugo.tate,Production,Remove access,Inventory Manager is not approved for a Depot Operator.
-F-031,Medium,Role beyond the job,AC-6,ivy.archer,Production,Remove access,Inventory Manager is not approved for a Depot Operator.
-F-032,Medium,Role beyond the job,AC-6,jamal.dunn,Production,Remove access,Transaction Approver is not approved for a Depot Operator.
-F-033,Medium,Role beyond the job,AC-6,kira.keller,Production,Remove access,Transaction Approver is not approved for a Depot Operator.
-F-034,Medium,Role beyond the job,AC-6,omar.keller,Production,Remove access,Transaction Entry is not approved for a Inventory Specialist.
-F-035,Medium,Role beyond the job,AC-6,paula.rhodes,Production,Remove access,Transaction Entry is not approved for a Inventory Specialist.
+F-011,High,Can enter and approve,AC-5,celia.ellis,Production,Remove access,Holds both Transaction Entry and Transaction Approver.
+F-012,High,Can enter and approve,AC-5,dion.lowe,Production,Remove access,Holds both Transaction Entry and Transaction Approver.
+F-013,High,Can enter and approve,AC-5,jamal.dunn,Production,Remove access,Holds both Transaction Entry and Transaction Approver.
+F-014,High,Can enter and approve,AC-5,kira.keller,Production,Remove access,Holds both Transaction Entry and Transaction Approver.
+F-015,Medium,Inactive account,AC-2(3),alma.underwood.tst,Test,Disable account,"Last used 2026-07-30, 141 days ago."
+F-016,Medium,Inactive account,AC-2(3),ava.abbott.trn,Training,Disable account,"Last used 2026-09-03, 106 days ago."
+F-017,Medium,Inactive account,AC-2(3),ben.hale.trn,Training,Disable account,"Last used 2026-08-27, 113 days ago."
+F-018,Medium,Inactive account,AC-2(3),carla.ortega.trn,Training,Disable account,"Last used 2026-08-20, 120 days ago."
+F-019,Medium,Inactive account,AC-2(3),cyrus.quigley.trn,Training,Disable account,"Last used 2026-08-13, 127 days ago."
+F-020,Medium,Inactive account,AC-2(3),esme.shaw,Production,Disable account,"Last used 2026-09-10, 99 days ago."
+F-021,Medium,Inactive account,AC-2(3),fiona.hale,Production,Disable account,"Last used 2026-10-15, 64 days ago."
+F-022,Medium,Inactive account,AC-2(3),gavin.ortega,Production,Disable account,"Last used 2026-10-08, 71 days ago."
+F-023,Medium,Inactive account,AC-2(3),henry.joyce.tst,Test,Disable account,"Never used. Created 2026-04-08, 254 days ago."
+F-024,Medium,Inactive account,AC-2(3),liam.rhodes,Production,Disable account,"Last used 2026-11-12, 36 days ago."
+F-025,Medium,Inactive account,AC-2(3),maya.york,Production,Disable account,"Last used 2026-11-05, 43 days ago."
+F-026,Medium,Inactive account,AC-2(3),noah.boyd,Production,Disable account,"Last used 2026-10-29, 50 days ago."
+F-027,Medium,Inactive account,AC-2(3),olga.ingram,Production,Disable account,"Last used 2026-10-22, 57 days ago."
+F-028,Medium,Inactive account,AC-2(3),reed.york,Production,Disable account,"Last used 2026-10-01, 78 days ago."
+F-029,Medium,Inactive account,AC-2(3),sofia.boyd,Production,Disable account,"Last used 2026-09-24, 85 days ago."
+F-030,Medium,Inactive account,AC-2(3),theo.ingram,Production,Disable account,"Last used 2026-09-17, 92 days ago."
+F-031,Medium,Inactive account,AC-2(3),zane.nolan.trn,Training,Disable account,"Last used 2026-08-06, 134 days ago."
+F-032,Medium,Role beyond the job,AC-6,eli.abbott,Production,Remove access,Inventory Manager is not approved for a Accountant.
+F-033,Medium,Role beyond the job,AC-6,felix.frost.tst,Test,Remove access,Report Builder is not approved for a Depot Operator.
+F-034,Medium,Role beyond the job,AC-6,hugo.tate,Production,Remove access,Inventory Manager is not approved for a Depot Operator.
+F-035,Medium,Role beyond the job,AC-6,ivy.archer,Production,Remove access,Inventory Manager is not approved for a Depot Operator.
+F-036,Medium,Role beyond the job,AC-6,jamal.dunn,Production,Remove access,Transaction Approver is not approved for a Depot Operator.
+F-037,Medium,Role beyond the job,AC-6,kira.keller,Production,Remove access,Transaction Approver is not approved for a Depot Operator.
+F-038,Medium,Role beyond the job,AC-6,omar.keller,Production,Remove access,Transaction Entry is not approved for a Inventory Specialist.
+F-039,Medium,Role beyond the job,AC-6,paula.rhodes,Production,Remove access,Transaction Entry is not approved for a Inventory Specialist.
