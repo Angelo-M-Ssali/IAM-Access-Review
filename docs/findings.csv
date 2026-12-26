@@ -1,1 +1,7 @@
 id,severity,check,control,account,environment,action,evidence
+F-001,Critical,Separated user still enabled,"AC-2, PS-4",lena.tate,Production,Disable account,Left on 2026-11-15. The account is still enabled.
+F-002,Critical,Separated user still enabled,"AC-2, PS-4",marco.archer,Production,Disable account,Left on 2026-10-18. The account is still enabled.
+F-003,Critical,Separated user still enabled,"AC-2, PS-4",wes.ellis,Production,Disable account,Left on 2026-12-06. The account is still enabled.
+F-004,High,Separated user still enabled,"AC-2, PS-4",marco.archer.tst,Test,Disable account,Left on 2026-10-18. The account is still enabled.
+F-005,High,Separated user still enabled,"AC-2, PS-4",umar.underwood.trn,Training,Disable account,Left on 2026-11-08. The account is still enabled.
+F-006,High,Separated user still enabled,"AC-2, PS-4",vera.blake.tst,Test,Disable account,Left on 2026-11-23. The account is still enabled.

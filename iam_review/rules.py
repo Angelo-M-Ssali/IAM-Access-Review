@@ -38,7 +38,12 @@ def check_separated(accounts, people):
     Critical in Production, High anywhere else. Action: Disable account.
     """
     out = []
-    # Your code goes here.
+    for a in accounts:
+        left = people[a["person_id"]]["separated_on"]
+        if a["enabled"] and left:
+            severity = "Critical" if a["environment"] == "Production" else "High"
+            evidence = f"Left on {left}. The account is still enabled."
+            out.append(finding("separated", severity, a, "Disable account", evidence))
     return out
 
 
