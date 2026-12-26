@@ -54,7 +54,15 @@ def check_inactive(accounts, people, policy, as_of):
     Skip people who have left: stage 1 already reports them. Medium. Action: Disable account.
     """
     out = []
-    # Your code goes here.
+    for a in accounts:
+        if not a["enabled"] or people[a["person_id"]]["separated_on"]:
+            continue
+        last_used = a["last_sign_in"] or a["created"]
+        days = (as_of - last_used).days
+        if days > policy["inactive_days"]:
+            start = "Last used" if a["last_sign_in"] else "Never used. Created"
+            evidence = f"{start} {last_used}, {days} days ago."
+            out.append(finding("inactive", "Medium", a, "Disable account", evidence))
     return out
 
 
