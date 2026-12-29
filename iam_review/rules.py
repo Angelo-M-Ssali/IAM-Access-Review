@@ -125,7 +125,21 @@ def check_brute_force(accounts, sign_ins, policy):
     High, or Critical if a sign-in then succeeds. Action: Escalate.
     """
     out = []
-    # Your code goes here.
+    rule = policy["brute_force"]
+    for a in accounts:
+        mine = [s for s in sign_ins if s["account"] == a["account"]]
+        failed = [s for s in mine if s["result"] == "failure"]
+        burst = busiest_window(failed, rule["window_minutes"], len)
+        if len(burst) < rule["failures"]:
+            continue
+        end = burst[-1]["time"]
+        limit = end + timedelta(minutes=rule["success_within_minutes"])
+        got_in = [s for s in mine if s["result"] == "success" and end <= s["time"] <= limit]
+        severity = "Critical" if got_in else "High"
+        evidence = f"{len(burst)} failed sign-ins within {rule['window_minutes']} minutes."
+        if got_in:
+            evidence += " Then a successful sign-in."
+        out.append(finding("brute_force", severity, a, "Escalate", evidence, burst + got_in[:1]))
     return out
 
 
