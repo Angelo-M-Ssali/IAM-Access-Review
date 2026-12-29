@@ -151,8 +151,24 @@ def check_spray(accounts, sign_ins, policy):
     {"account": ip, "person_id": "", "environment": "All"}
     """
     out = []
-    # Your code goes here.
+    rule = policy["password_spray"]
+    by_ip = defaultdict(list)
+    for s in sign_ins:
+        if s["result"] == "failure":
+            by_ip[s["source_ip"]].append(s)
+    for ip, failed in by_ip.items():
+        burst = busiest_window(failed, rule["window_minutes"], count_accounts)
+        total = count_accounts(burst)
+        if total >= rule["accounts"]:
+            source = {"account": ip, "person_id": "", "environment": "All"}
+            evidence = f"Failed on {total} different accounts within {rule['window_minutes']} minutes."
+            out.append(finding("spray", "Critical", source, "Escalate", evidence, burst))
     return out
+
+
+def count_accounts(events):
+    """Count the different accounts in a list of sign-ins."""
+    return len({e["account"] for e in events})
 
 
 def review(policy, people, accounts, sign_ins, as_of):
@@ -168,3 +184,4 @@ def review(policy, people, accounts, sign_ins, as_of):
     for n, f in enumerate(findings, 1):
         f["id"] = f"F-{n:03d}"
     return findings
+
